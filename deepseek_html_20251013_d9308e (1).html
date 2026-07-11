@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrician Music Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Crimson Text', serif;
+        }
+
+        :root {
+            --saddle-brown: #8B4513;
+            --dark-brown: #654321;
+            --peru: #CD853F;
+            --tan: #D2B48C;
+            --wheat: #F5DEB3;
+            --beige: #F5F5DC;
+            --antique-white: #FAEBD7;
+            --parchment: #FDF5E6;
+            --gold: #D4AF37;
+            --dark-olive: #556B2F;
+            --olive: #6B8E23;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--parchment), var(--antique-white));
+            color: var(--dark-brown);
+            min-height: 100vh;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 300px;
+            background: linear-gradient(180deg, var(--antique-white) 0%, var(--wheat) 100%);
+            border-right: 1px solid var(--saddle-brown);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-header h2 {
+            color: var(--saddle-brown);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h3 {
+            color: var(--saddle-brown);
+            font-family: 'Playfair Display', serif;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .navigation-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-option {
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, var(--beige), var(--antique-white));
+            border: 1px solid var(--tan);
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--dark-brown);
+            font-weight: 600;
+        }
+
+        .nav-option:hover {
+            transform: translateX(3px);
+            border-left: 4px solid var(--saddle-brown);
+        }
+
+        .nav-option.active {
+            background: linear-gradient(135deg, var(--saddle-brown), var(--peru));
+            color: var(--beige);
+            border-left: 4px solid var(--gold);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .radio-option {
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, var(--beige), var(--antique-white));
+            border: 1px solid var(--tan);
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--dark-brown);
+        }
+
+        .radio-option:hover {
+            transform: translateX(3px);
+            border-left: 4px solid var(--saddle-brown);
+        }
+
+        .radio-option.selected {
+            background: linear-gradient(135deg, var(--saddle-brown), var(--peru));
+            color: var(--beige);
+            border-left: 4px solid var(--gold);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 2px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0.25rem 0;
+            font-family: 'Playfair Display', serif;
+            border: 1px solid;
+        }
+
+        .status-ready {
+            background: linear-gradient(135deg, var(--dark-olive), var(--olive));
+            color: var(--beige);
+            border-color: var(--olive);
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #BC8F8F, var(--peru));
+            color: var(--beige);
+            border-color: var(--peru);
+        }
+
+        .composer-item {
+            background: linear-gradient(90deg, rgba(139, 69, 19, 0.1), transparent);
+            padding: 0.75rem;
+            border-radius: 3px;
+            margin: 0.5rem 0;
+            border-left: 3px solid var(--saddle-brown);
+            border: 1px solid rgba(139, 69, 19, 0.3);
+        }
+
+        .composer-item strong {
+            color: var(--dark-brown);
+        }
+
+        .composer-item small {
+            color: var(--saddle-brown);
+            font-size: 0.8rem;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--beige), var(--antique-white));
+            padding: 1rem;
+            border-radius: 3px;
+            border: 1px solid var(--tan);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--saddle-brown);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--peru);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 300px;
+            padding: 2rem;
+        }
+
+        .main-header {
+            background: 
+                linear-gradient(135deg, rgba(139, 69, 19, 0.9) 0%, rgba(101, 67, 33, 0.9) 50%, rgba(74, 55, 47, 0.9) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="rgba(120, 81, 45, 0.1)"/><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="none" stroke="rgba(205, 170, 125, 0.2)" stroke-width="2"/><path d="M30,30 L70,30 L70,70 L30,70 Z" fill="none" stroke="rgba(205, 170, 125, 0.15)" stroke-width="1"/></svg>');
+            background-size: 200% 200%, 100px 100px;
+            animation: gradientShift 12s ease infinite;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            color: var(--beige);
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(101, 67, 33, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--saddle-brown);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+
+        .main-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--tan);
+        }
+
+        .content-columns {
+            display: grid;
+            grid-template-columns: 2.5fr 1.5fr;
+            gap: 2rem;
+        }
+
+        /* Generation Card */
+        .generation-card {
+            background: 
+                linear-gradient(to bottom, var(--parchment), var(--antique-white)),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 19px,
+                    rgba(139, 69, 19, 0.08) 19px,
+                    rgba(139, 69, 19, 0.08) 21px
+                );
+            padding: 2.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--saddle-brown);
+            box-shadow: 0 4px 20px rgba(101, 67, 33, 0.15);
+            margin-bottom: 1.5rem;
+            position: relative;
+            color: var(--dark-brown);
+        }
+
+        .section-header {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--saddle-brown);
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gold);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .setting-group label {
+            font-weight: 600;
+            color: var(--saddle-brown);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .select-box, .slider-container, .number-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--saddle-brown);
+            border-radius: 2px;
+            background-color: var(--beige);
+            color: var(--dark-brown);
+            font-family: 'Crimson Text', serif;
+        }
+
+        .slider {
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--saddle-brown), var(--peru));
+            color: var(--beige);
+            padding: 1rem 2rem;
+            border: 1px solid var(--saddle-brown);
+            border-radius: 2px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--dark-olive), var(--olive));
+            color: var(--beige);
+            padding: 1rem;
+            border: 1px solid var(--olive);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: linear-gradient(135deg, var(--beige), var(--tan));
+            padding: 1.8rem;
+            border-radius: 4px;
+            border: 1px solid var(--saddle-brown);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.2);
+            margin-bottom: 1.5rem;
+            color: var(--dark-brown);
+            position: relative;
+        }
+
+        .info-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--saddle-brown), var(--gold), var(--saddle-brown));
+        }
+
+        .model-info {
+            background: linear-gradient(135deg, var(--parchment), var(--wheat));
+            padding: 1.8rem;
+            border-radius: 4px;
+            border: 1px solid var(--saddle-brown);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.2);
+            color: var(--dark-brown);
+            position: relative;
+        }
+
+        .model-info::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--saddle-brown), var(--peru), var(--saddle-brown));
+        }
+
+        /* Composer Cards */
+        .composer-card {
+            background: linear-gradient(135deg, var(--antique-white), var(--wheat));
+            padding: 1.2rem;
+            border-radius: 3px;
+            border-left: 4px solid var(--saddle-brown);
+            margin: 0.5rem 0;
+            box-shadow: 0 2px 8px rgba(139, 69, 19, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            color: var(--dark-brown);
+            border: 1px solid var(--tan);
+        }
+
+        .composer-card:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+            border-left-color: var(--gold);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background-color: var(--antique-white);
+            padding: 8px 8px 0 8px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background-color: var(--wheat);
+            border: 1px solid var(--tan);
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+            color: var(--dark-brown);
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background-color: var(--saddle-brown);
+            color: var(--beige);
+            border-color: var(--saddle-brown);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--antique-white), var(--wheat));
+            border: 1px solid var(--tan);
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Metric Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--antique-white), var(--wheat));
+            padding: 1.5rem;
+            border-radius: 3px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(139, 69, 19, 0.1);
+            border-top: 3px solid var(--saddle-brown);
+            border: 1px solid var(--tan);
+            color: var(--dark-brown);
+        }
+
+        .metric-value {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--saddle-brown);
+            margin: 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--peru);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--antique-white), var(--wheat));
+            border-radius: 4px;
+            margin-top: 2rem;
+            border: 1px solid var(--saddle-brown);
+            color: var(--dark-brown);
+        }
+
+        .footer h3 {
+            color: var(--saddle-brown);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .content-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                width: 250px;
+            }
+            
+            .main-content {
+                margin-left: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎻 Patrician Studio</h2>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Navigation</h3>
+                <div class="navigation-options">
+                    <div class="nav-option active" data-page="compose">🎹 Compose</div>
+                    <div class="nav-option" data-page="library">📊 Library</div>
+                    <div class="nav-option" data-page="archives">📜 Archives</div>
+                    <div class="nav-option" data-page="study">⚙️ Study</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Collection Source</h3>
+                <div class="radio-group">
+                    <div class="radio-option selected" data-source="estate">🎵 Estate Collection</div>
+                    <div class="radio-option" data-source="personal">📤 Personal Library</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="status-badge status-ready">✅ Collection Ready</div>
+                <p style="color: var(--dark-brown); font-size: 0.9rem; margin-top: 0.5rem;">
+                    Curated from five master composers
+                </p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>🎼 The Masters</h3>
+                <div class="composer-item">
+                    <strong>🎹 Bach</strong><br>
+                    <small>1685-1750 • Baroque</small>
+                </div>
+                <div class="composer-item">
+                    <strong>🎵 Beethoven</strong><br>
+                    <small>1770-1827 • Classical</small>
+                </div>
+                <div class="composer-item">
+                    <strong>🌹 Chopin</strong><br>
+                    <small>1810-1849 • Romantic</small>
+                </div>
+                <div class="composer-item">
+                    <strong>🎭 Schubert</strong><br>
+                    <small>1797-1828 • Romantic</small>
+                </div>
+                <div class="composer-item">
+                    <strong>🏰 Albeniz</strong><br>
+                    <small>1860-1909 • Nationalist</small>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>📈 Collection Stats</h3>
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Favorites</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="main-header">
+                <h1>Patrician Music Studio</h1>
+                <p>Where tradition meets innovation in musical composition</p>
+            </div>
+
+            <!-- Compose Page -->
+            <div id="compose-page" class="page-content active">
+                <div class="content-columns">
+                    <div class="left-column">
+                        <div class="generation-card">
+                            <h2 class="section-header">Composition Parameters</h2>
+                            
+                            <div class="settings-grid">
+                                <div class="setting-group">
+                                    <label>🎭 Master's Style</label>
+                                    <select class="select-box">
+                                        <option>Bach</option>
+                                        <option>Beethoven</option>
+                                        <option>Chopin</option>
+                                        <option>Schubert</option>
+                                        <option>Albeniz</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <label>📜 Musical Era</label>
+                                    <select class="select-box">
+                                        <option>Baroque</option>
+                                        <option>Classical</option>
+                                        <option>Romantic</option>
+                                        <option>Modern</option>
+                                        <option>Traditional</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <label>🎵 Musical Phrases</label>
+                                    <input type="range" class="slider" min="50" max="500" value="200" step="25">
+                                    <span class="slider-value">200 phrases</span>
+                                </div>
+                            </div>
+
+                            <div class="settings-grid">
+                                <div class="setting-group">
+                                    <label>🔥 Artistic License</label>
+                                    <input type="range" class="slider" min="0.3" max="2.0" value="1.0" step="0.1">
+                                    <span class="slider-value">1.0</span>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <label>⏱️ Tempo</label>
+                                    <input type="range" class="slider" min="60" max="200" value="120" step="10">
+                                    <span class="slider-value">120 BPM</span>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <label>🌱 Manuscript Seed</label>
+                                    <input type="number" class="number-input" value="42" min="0" max="10000">
+                                </div>
+                            </div>
+
+                            <div class="button-group">
+                                <button class="btn-primary">🎼 Compose Piece</button>
+                                <button class="btn-secondary">⭐ Archive</button>
+                            </div>
+                        </div>
+
+                        <!-- Results Section -->
+                        <div class="tabs">
+                            <div class="tab active" data-tab="manuscript">📜 Manuscript</div>
+                            <div class="tab" data-tab="notation">🎵 Notation</div>
+                            <div class="tab" data-tab="analysis">📊 Analysis</div>
+                            <div class="tab" data-tab="review">🎨 Review</div>
+                        </div>
+
+                        <div class="tab-content active" id="manuscript">
+                            <h3 class="section-header">Musical Manuscript</h3>
+                            <p>Your composition will appear here after generation.</p>
+                            <button class="btn-primary" style="margin-top: 1rem;">📜 Download Composition</button>
+                        </div>
+
+                        <div class="tab-content" id="notation">
+                            <h3 class="section-header">Complete Musical Notation</h3>
+                            <textarea style="width: 100%; height: 250px; padding: 1rem; border: 1px solid var(--saddle-brown); background: var(--beige); color: var(--dark-brown);" placeholder="Generated musical notation will appear here..."></textarea>
+                        </div>
+
+                        <div class="tab-content" id="analysis">
+                            <h3 class="section-header">Composition Analysis</h3>
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-label">Total Phrases</div>
+                                    <div class="metric-value">200</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">Unique Themes</div>
+                                    <div class="metric-value">45</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">Harmonies</div>
+                                    <div class="metric-value">12</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">Complexity</div>
+                                    <div class="metric-value">0.68</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="review">
+                            <h3 class="section-header">Artistic Review</h3>
+                            <p>Visualizations and detailed analysis will appear here.</p>
+                        </div>
+                    </div>
+
+                    <div class="right-column">
+                        <div class="model-info">
+                            <h3 class="section-header">Studio Status</h3>
+                            <p><strong>Method:</strong> LSTM Neural Architecture</p>
+                            <p><strong>Tradition:</strong> Multi-composer classical</p>
+                            <p><strong>Masters:</strong> 5 esteemed composers</p>
+                            <p><strong>Status:</strong> Ready for composition</p>
+                        </div>
+
+                        <div style="margin-top: 2rem;">
+                            <h3 class="section-header">The Great Masters</h3>
+                            
+                            <div class="composer-card">
+                                <strong>🎹 Johann Sebastian Bach</strong>
+                                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Baroque master of counterpoint and mathematical precision in musical architecture.</p>
+                            </div>
+                            
+                            <div class="composer-card">
+                                <strong>🎵 Ludwig van Beethoven</strong>
+                                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Revolutionary spirit bridging Classical tradition with Romantic expression.</p>
+                            </div>
+                            
+                            <div class="composer-card">
+                                <strong>🌹 Frédéric Chopin</strong>
+                                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Poet of the piano, crafting nocturnes of exquisite emotional depth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Pages (Hidden by default) -->
+            <div id="library-page" class="page-content">
+                <h2 class="section-header">Musical Library</h2>
+                <div class="info-card">
+                    <h3>Library Analytics</h3>
+                    <p>Composition statistics and trends will be displayed here.</p>
+                </div>
+            </div>
+
+            <div id="archives-page" class="page-content">
+                <h2 class="section-header">Family Archives</h2>
+                <div class="info-card">
+                    <h3>Archived Compositions</h3>
+                    <p>Your saved compositions will appear here.</p>
+                </div>
+            </div>
+
+            <div id="study-page" class="page-content">
+                <h2 class="section-header">Studio Configuration</h2>
+                <div class="info-card">
+                    <h3>Preferences & Settings</h3>
+                    <p>Studio configuration options will be available here.</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <h3>Patrician Music Studio</h3>
+                <p>Where musical heritage meets artificial intelligence</p>
+                <p style="margin-top: 1rem; color: var(--saddle-brown);">
+                    Est. 2024 • Preserving tradition • Advancing artistry
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options
+                document.querySelectorAll('.nav-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+                
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected page
+                const pageId = this.getAttribute('data-page') + '-page';
+                document.getElementById(pageId).classList.add('active');
+            });
+        });
+
+        // Radio Options
+        document.querySelectorAll('.radio-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options
+                document.querySelectorAll('.radio-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+            });
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all tab contents
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show selected tab content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Slider value updates
+        document.querySelectorAll('.slider').forEach(slider => {
+            const valueDisplay = slider.nextElementSibling;
+            
+            slider.addEventListener('input', function() {
+                if (this.getAttribute('min') === '0.3') {
+                    valueDisplay.textContent = this.value;
+                } else if (this.getAttribute('min') === '60') {
+                    valueDisplay.textContent = this.value + ' BPM';
+                } else {
+                    valueDisplay.textContent = this.value + ' phrases';
+                }
+            });
+        });
+
+        // Generate composition
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+            // Simulate generation process
+            this.textContent = '🎵 Composing...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                this.textContent = '🎼 Compose Piece';
+                this.disabled = false;
+                
+                // Show success message (you could add a proper notification system)
+                alert('✨ Successfully composed 200 phrases in Bach\'s tradition!');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
